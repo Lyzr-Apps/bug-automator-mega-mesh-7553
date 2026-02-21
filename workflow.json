@@ -1,0 +1,71 @@
+{
+  "workflow_name": "BugFlow - Automated Bug Triage & Resolution",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Bug Report Input",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "bug_triage_coordinator",
+      "type": "Agent",
+      "label": "Bug Triage Coordinator (Manager)",
+      "nodeCategory": "agent",
+      "agent_id": "6999610e8cfc4d116987bc9e",
+      "agent_type": "manager",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "managed_agents": ["699960ef746ef9435cac7f37", "699960ef33bee1a8dbeac31b"]
+    },
+    {
+      "id": "bug_classifier",
+      "type": "Agent",
+      "label": "Bug Classifier Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699960ef746ef9435cac7f37",
+      "agent_type": "sub-agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "has_knowledge_base": true,
+      "rag_id": "699960d4e12ce168202fd56d"
+    },
+    {
+      "id": "root_cause_analyst",
+      "type": "Agent",
+      "label": "Root Cause Analyst Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699960ef33bee1a8dbeac31b",
+      "agent_type": "sub-agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "has_knowledge_base": true,
+      "rag_id": "699960d4e12ce168202fd56d"
+    },
+    {
+      "id": "slack_notifier",
+      "type": "Agent",
+      "label": "Slack Notifier Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699961211b86f70befdb23a1",
+      "agent_type": "independent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "tools": ["SLACK_CHAT_POST_MESSAGE", "SLACK_LIST_ALL_CHANNELS", "SLACK_FIND_USERS", "SLACK_FIND_USER_BY_EMAIL_ADDRESS"]
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Triage Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {"source": "input_node", "target": "bug_triage_coordinator"},
+    {"source": "bug_triage_coordinator", "target": "bug_classifier"},
+    {"source": "bug_triage_coordinator", "target": "root_cause_analyst"},
+    {"source": "bug_triage_coordinator", "target": "slack_notifier"},
+    {"source": "bug_triage_coordinator", "target": "output_node"},
+    {"source": "slack_notifier", "target": "output_node"}
+  ]
+}

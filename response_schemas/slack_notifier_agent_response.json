@@ -1,0 +1,22 @@
+{
+  "agent_name": "Slack Notifier Agent",
+  "agent_id": "699961211b86f70befdb23a1",
+  "description": "Sends a formatted actionable Slack notification to the designated channel/members with bug classification, root cause summary, and resolution action items based on user-approved triage output",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "notification_status": "string",
+    "channel_notified": "string",
+    "members_notified": "string",
+    "message_preview": "string",
+    "error_details": "string"
+  },
+  "example_response": {
+    "notification_status": "Status of the notification: sent, failed, or partial",
+    "channel_notified": "Slack channel where the notification was sent",
+    "members_notified": "Team members who were notified",
+    "message_preview": "Preview of the sent notification message",
+    "error_details": "Error details if notification failed"
+  }
+}

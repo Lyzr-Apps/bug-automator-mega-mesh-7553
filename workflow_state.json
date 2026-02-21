@@ -1,0 +1,24 @@
+{
+  "agents": {
+    "bug_triage_coordinator": {
+      "agent_id": "6999610e8cfc4d116987bc9e",
+      "type": "manager"
+    },
+    "bug_classifier": {
+      "agent_id": "699960ef746ef9435cac7f37",
+      "type": "sub-agent"
+    },
+    "root_cause_analyst": {
+      "agent_id": "699960ef33bee1a8dbeac31b",
+      "type": "sub-agent"
+    },
+    "slack_notifier": {
+      "agent_id": "699961211b86f70befdb23a1",
+      "type": "independent"
+    }
+  },
+  "knowledge_base": {
+    "rag_id": "699960d4e12ce168202fd56d",
+    "name": "BugFlow Historical Issues KB"
+  }
+}

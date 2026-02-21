@@ -1,0 +1,36 @@
+{
+  "agent_name": "Bug Triage Coordinator",
+  "agent_id": "6999610e8cfc4d116987bc9e",
+  "description": "Coordinates the classification and root cause analysis sub-agents, aggregates their outputs into a unified triage report with severity, priority, root cause summary, and recommended notification targets",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "severity": "string",
+    "priority": "string",
+    "severity_reasoning": "string",
+    "priority_reasoning": "string",
+    "root_cause_summary": "string",
+    "probable_root_cause": "string",
+    "recommended_fix": "string",
+    "risk_assessment": "string",
+    "affected_components": "string",
+    "suggested_slack_channel": "string",
+    "suggested_team_members": "string",
+    "similar_issues": "string"
+  },
+  "example_response": {
+    "severity": "Bug severity: Critical, High, Medium, or Low",
+    "priority": "Bug priority: P0, P1, P2, or P3",
+    "severity_reasoning": "Reasoning for severity classification",
+    "priority_reasoning": "Reasoning for priority classification",
+    "root_cause_summary": "Concise summary of the root cause analysis",
+    "probable_root_cause": "Most likely root cause",
+    "recommended_fix": "Recommended fix direction",
+    "risk_assessment": "Risk assessment if not fixed promptly",
+    "affected_components": "Affected system components",
+    "suggested_slack_channel": "Suggested Slack channel for notification",
+    "suggested_team_members": "Suggested team members to notify",
+    "similar_issues": "Similar historical issues found"
+  }
+}
